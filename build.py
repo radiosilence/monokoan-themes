@@ -70,7 +70,7 @@ DARK["ansi"] = terminal(DARK, 0.05, ("#4b4b4b", "#e2e2e2", "#9e9e9e", "#ffffff")
 LIGHT = dict(
     bg="#fafafa", chrome="#f2f2f2", surface="#ffffff", rule="#dcdcdc", hover="#c4c4c4", selected="#d4d4d4",
     ink="#333333", code="#2a2a2a", strong="#111111", muted="#666666", faint="#8a8a8a", accent="#1f7a50", veil="#000000",
-    **{k: readable(c, "#fafafa") for k, c in MONOKAI_LIGHT.items()} | dict(green="#1f7a50"))
+    **{k: readable(c, "#f2f2f2") for k, c in MONOKAI_LIGHT.items()} | dict(green="#1f7a50"))
 LIGHT["ansi"] = terminal(LIGHT, -0.08, ("#111111", "#666666", "#666666", "#333333"))
 for p in (DARK, LIGHT):
     p.update(on="#1e1e1e" if p is DARK else "#ffffff", ok=p["green"], bad=p["red"], warn=p["orange"])

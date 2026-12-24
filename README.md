@@ -35,11 +35,11 @@ herdr-app do app.theme --name monokoan
 |---|---|---|---|
 | Ground | `#2a2a2a` | `#fafafa` |  |
 | Text | `#e2e2e2` | `#2a2a2a` | variables, properties |
-| Red | `#f9688a` | `#cf3567` | keywords, operators, tags |
-| Orange | `#f79b6e` | `#c74814` | parameters |
-| Yellow | `#fcd973` | `#ad5d00` | strings |
+| Red | `#f9688a` | `#c82d61` | keywords, operators, tags |
+| Orange | `#f79b6e` | `#c04108` | parameters |
+| Yellow | `#fcd973` | `#a65700` | strings |
 | Mint | `#7dd3a7` | `#1f7a50` | functions |
-| Cyan | `#81dbe6` | `#007b97` | types, attributes |
+| Cyan | `#81dbe6` | `#007792` | types, attributes |
 | Purple | `#ab9eed` | `#7058be` | numbers, constants |
 | Grey | `#9e9e9e` | `#666666` | comments, punctuation |
 
