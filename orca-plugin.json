@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 2,
+  "id": "monokoan",
+  "publisher": "radiosilence",
+  "name": "Monokoan",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "A dark and a light theme: the hues of Monokai Pro on the plain greys of kōan.",
+  "license": "MIT",
+  "repository": "https://github.com/radiosilence/monokoan-themes",
+  "engines": { "orca": ">=1.4.245" },
+  "contributes": {
+    "themes": [
+      { "id": "monokoan", "title": "Monokoan", "path": "orca/themes/monokoan.json" },
+      { "id": "monokoan-light", "title": "Monokoan Light", "path": "orca/themes/monokoan-light.json" }
+    ],
+    "terminalThemes": [
+      { "id": "monokoan", "title": "Monokoan", "path": "orca/terminal/monokoan.json" },
+      { "id": "monokoan-light", "title": "Monokoan Light", "path": "orca/terminal/monokoan-light.json" }
+    ]
+  },
+  "capabilities": []
+}

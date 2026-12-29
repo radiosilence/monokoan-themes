@@ -1,6 +1,6 @@
 # Monokoan
 
-A dark and a light theme for [Zed](https://zed.dev) and Herdr: the hues and arrangement of Monokai Pro, a little less saturated, on the plain greys of [kōan](https://koan.rocks), with kōan's mint for the green, the cursor and the accent.
+A dark and a light theme for [Zed](https://zed.dev), Herdr and [Orca](https://orca.dev): the hues and arrangement of Monokai Pro, a little less saturated, on the plain greys of [kōan](https://koan.rocks), with kōan's mint for the green, the cursor and the accent.
 
 ![The same Rust file in the dark theme and in the light one](docs/monokoan.png)
 
@@ -28,6 +28,14 @@ for t in monokoan monokoan-light; do
 done
 herdr-app do app.theme --name monokoan
 ```
+
+## Orca
+
+```sh
+orca plugin install radiosilence/monokoan-themes
+```
+
+Choose **Monokoan** or **Monokoan Light** for the app in Settings → Appearance, and for the terminal in Settings → Terminal.
 
 ## Colours
 
