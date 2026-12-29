@@ -170,7 +170,51 @@ def herdr(p):
     }
 
 
+def orca_app(base, p):
+    scopes = {
+        "muted": ("comment", "punctuation", "variable.language"),
+        "red": ("keyword", "storage", "entity.name.tag"),
+        "green": ("entity.name.function", "support.function", "markup.inserted"),
+        "yellow": ("string", "markup.heading"),
+        "purple": ("constant", "constant.character.escape"),
+        "cyan": ("entity.name.type", "entity.name.class", "support.type", "support.class", "entity.other.attribute-name"),
+        "orange": ("variable.parameter", "string.regexp"),
+        "code": ("variable", "variable.other", "support.type.property-name", "meta.object-literal.key"),
+        "bad": ("invalid", "markup.deleted"),
+    }
+    italic = ("comment", "variable.parameter", "variable.language", "entity.other.attribute-name")
+    colours = []
+    for colour, names in scopes.items():
+        for style in ("", "italic"):
+            scope = [n for n in names if (n in italic) == bool(style)]
+            if scope:
+                colours.append({"scope": scope, "settings": {"foreground": p[colour]} | ({"fontStyle": style} if style else {})})
+    return {
+        "schemaVersion": 1, "base": base,
+        "tokens": {
+            "--background": p["bg"], "--foreground": p["ink"], "--editor-surface": p["bg"],
+            "--card": p["chrome"], "--popover": p["surface"], "--popover-foreground": p["ink"],
+            "--primary": p["accent"], "--primary-foreground": p["on"],
+            "--secondary": p["surface"], "--secondary-foreground": p["ink"],
+            "--muted": p["chrome"], "--muted-foreground": p["muted"],
+            "--accent": p["rule"], "--accent-foreground": p["strong"],
+            "--border": p["rule"], "--input": p["hover"], "--ring": p["accent"],
+            "--sidebar": p["chrome"], "--sidebar-foreground": p["ink"], "--sidebar-border": p["rule"],
+        },
+        "tokenColors": colours,
+    }
+
+
+def orca_terminal(mode, p):
+    hues = "black red green yellow blue magenta cyan white".split()
+    names = hues + ["bright" + h.capitalize() for h in hues]
+    return {"schemaVersion": 1, "mode": mode, "terminal": {
+        "foreground": p["code"], "background": p["bg"], "cursor": p["accent"], "selectionBackground": p["selected"],
+        **dict(zip(names, p["ansi"]))}}
+
+
 def write(path, data):
+    (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -188,3 +232,6 @@ write("themes/monokoan.json", {
     "themes": [zed("monokoan dark", "dark", DARK), zed("monokoan light", "light", LIGHT)]})
 write("herdr/monokoan.json", herdr(DARK))
 write("herdr/monokoan-light.json", herdr(LIGHT))
+for name, mode, p in (("monokoan", "dark", DARK), ("monokoan-light", "light", LIGHT)):
+    write(f"orca/themes/{name}.json", orca_app(mode, p))
+    write(f"orca/terminal/{name}.json", orca_terminal(mode, p))
