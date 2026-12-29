@@ -1,0 +1,22 @@
+// This repository's git hooks, which CI also runs over every file. The base is
+// hk/rust.pkl in radiosilence/repo-tools, for its merge conflict and private key
+// checks; its Rust steps match nothing here. `hk install --mise` installs them.
+amends "hk:/git/github.com/radiosilence/repo-tools@~main/hk/rust.pkl"
+
+import "hk:/Builtins.pkl"
+
+steps {
+  // The maintained fork of actionlint, which the base still runs.
+  ["actionlint"] = Builtins.arbitre
+  ["pkl-format"] {
+    glob = "**/*.pkl"
+    check = "pkl format --diff-name-only {{files}}"
+    fix = "pkl format -w {{files}}"
+  }
+  // There is no fix, because it would discard an edit made to a generated file.
+  ["themes"] {
+    glob = "**/*"
+    check =
+      "pkl test src/test.pkl || { echo 'Change the colours in src/, then run: mise run generate'; exit 1; }"
+  }
+}

@@ -1,0 +1,79 @@
+/// Colour arithmetic in OKLab, where scaling `a` and `b` together changes how
+/// strong a colour is, and `lightness` how light, without changing its hue.
+module monokoan.colour
+
+import "pkl:math"
+
+typealias Colour = String(matches(Regex("#[0-9a-f]{6}")))
+
+class Oklab {
+  lightness: Float
+  a: Float
+  b: Float
+
+  hex: Colour =
+    let (x = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3)
+    let (y = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3)
+    let (z = (lightness - 0.0894841775 * a - 1.2914855480 * b) ** 3)
+      "#"
+        + encoded(4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z)
+        + encoded(-1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z)
+        + encoded(-0.0041960863 * x - 0.7034186147 * y + 1.7076147010 * z)
+}
+
+const function oklab(colour: Colour): Oklab =
+  let (rgb = linear(colour))
+  let (x = cbrt(0.4122214708 * rgb[0] + 0.5363325363 * rgb[1] + 0.0514459929 * rgb[2]))
+  let (y = cbrt(0.2119034982 * rgb[0] + 0.6806995451 * rgb[1] + 0.1073969566 * rgb[2]))
+  let (z = cbrt(0.0883024619 * rgb[0] + 0.2817188376 * rgb[1] + 0.6299787005 * rgb[2]))
+    new {
+      lightness = 0.2104542553 * x + 0.7936177850 * y - 0.0040720468 * z
+      a = 1.9779984951 * x - 2.4285922050 * y + 0.4505937099 * z
+      b = 0.0259040371 * x + 0.7827717662 * y - 0.8086757660 * z
+    }
+
+/// The same hue, with `strength` times the colour and `lighter` added to its
+/// lightness.
+const function adjusted(colour: Colour, strength: Float, lighter: Float): Colour =
+  let (from = oklab(colour))
+    new Oklab {
+      lightness = math.min(from.lightness + lighter, 0.97).toFloat()
+      a = from.a * strength
+      b = from.b * strength
+    }.hex
+
+/// The same hue, as light as reads on `ground`.
+const function readable(colour: Colour, ground: Colour): Colour =
+  readableFrom(oklab(colour), ground)
+
+local const function readableFrom(from: Oklab, ground: Colour): Colour =
+  if (contrast(from.hex, ground) >= 4.6)
+    from.hex
+  else
+    readableFrom((from) { lightness = from.lightness - 0.005 }, ground)
+
+/// WCAG's contrast ratio, from 1 to 21.
+const function contrast(one: Colour, other: Colour): Float =
+  let (first = luminance(one))
+  let (second = luminance(other))
+    (math.max(first, second) + 0.05) / (math.min(first, second) + 0.05)
+
+local const function luminance(colour: Colour): Float =
+  let (rgb = linear(colour))
+    0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+/// Red, green and blue, from 0 to 1, without sRGB's gamma.
+local const function linear(colour: Colour): List<Float> =
+  List(1, 3, 5)
+    .map((i) ->
+      let (value = (digit(colour[i]) * 16 + digit(colour[i + 1])) / 255)
+        if (value <= 0.04045) value / 12.92 else ((value + 0.055) / 1.055) ** 2.4
+    )
+
+local const function encoded(value: Float): String =
+  let (gamma = if (value <= 0.0031308) 12.92 * value else 1.055 * value ** (1 / 2.4) - 0.055)
+    (math.min(1, math.max(0, gamma)) * 255).round().toInt().toRadixString(16).padStart(2, "0")
+
+local const function digit(char: String): Int = "0123456789abcdef".indexOf(char)
+
+local const function cbrt(value: Float): Float = value ** (1 / 3)

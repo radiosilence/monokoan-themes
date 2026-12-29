@@ -1,0 +1,153 @@
+/// Monokoan's colours, named by role: the hues of Monokai Pro on kōan's greys,
+/// with kōan's mint for the green. The modules in `apps` render each
+/// application's theme from them.
+module monokoan.palette
+
+import "colour.pkl"
+
+/// Hues, and the ground they are read on. Text with less than 4.5:1 on its
+/// ground is refused.
+open class Hues {
+  background: colour.Colour
+
+  red: colour.Colour(legible(this, background))
+  orange: colour.Colour(legible(this, background))
+  yellow: colour.Colour(legible(this, background))
+  green: colour.Colour(legible(this, background))
+  cyan: colour.Colour(legible(this, background))
+  purple: colour.Colour(legible(this, background))
+
+  /// In the order of the terminal's colours 1 to 6. Orange takes the place of
+  /// blue, as in Monokai Pro.
+  function ansi(): List<colour.Colour> = List(red, green, yellow, orange, purple, cyan)
+}
+
+local const function legible(text: colour.Colour, ground: colour.Colour): Boolean =
+  colour.contrast(text, ground) >= 4.5
+
+class Palette extends Hues {
+  appearance: "dark" | "light"
+
+  /// Behind text being edited, and the terminal.
+  background: colour.Colour
+  /// Around it: bars, panels and the window.
+  chrome: colour.Colour
+  /// Raised above both: popovers and buttons.
+  surface: colour.Colour
+  border: colour.Colour
+  hover: colour.Colour
+  selected: colour.Colour
+
+  /// The interface's text.
+  text: colour.Colour(legible(this, background))
+  /// Text being edited, and the terminal's.
+  code: colour.Colour(legible(this, background))
+  strong: colour.Colour(legible(this, background))
+  muted: colour.Colour(legible(this, background))
+  /// Line numbers, and what is disabled, hidden or ignored.
+  faint: colour.Colour
+
+  accent: colour.Colour(legible(this, background)) = green
+  /// Text on the accent.
+  onAccent: colour.Colour
+  /// Laid over anything with an alpha, to set it off from its surroundings.
+  overlay: colour.Colour
+
+  success: colour.Colour = green
+  warning: colour.Colour = orange
+  danger: colour.Colour = red
+  info: colour.Colour = cyan
+
+  /// The terminal's colours 0, 7, 8 and 15.
+  black: colour.Colour
+  white: colour.Colour(legible(this, background))
+  brightBlack: colour.Colour(legible(this, background)) = muted
+  brightWhite: colour.Colour(legible(this, background))
+
+  /// How much lighter the terminal's bright hues are than its hues.
+  brighter: Float
+  /// The terminal's colours 9 to 14.
+  bright: Hues = new {
+    background = outer.background
+    red = brightened(outer.red)
+    orange = brightened(outer.orange)
+    yellow = brightened(outer.yellow)
+    green = brightened(outer.green)
+    cyan = brightened(outer.cyan)
+    purple = brightened(outer.purple)
+  }
+
+  /// The terminal's sixteen colours.
+  function terminal(): List<colour.Colour> =
+    List(black) + ansi() + List(white, brightBlack) + bright.ansi() + List(brightWhite)
+
+  function brightened(hue: colour.Colour): colour.Colour = colour.adjusted(hue, 0.85, brighter)
+}
+
+dark: Palette = new {
+  appearance = "dark"
+
+  background = "#2a2a2a"
+  chrome = "#242424"
+  surface = "#353535"
+  border = "#404040"
+  hover = "#565656"
+  selected = "#4b4b4b"
+
+  text = "#cccccc"
+  code = "#e2e2e2"
+  strong = "#ffffff"
+  muted = "#9e9e9e"
+  faint = "#787878"
+
+  onAccent = "#1e1e1e"
+  overlay = "#ffffff"
+
+  // Monokai Pro's, with a little less colour.
+  local function softened(hue) = colour.adjusted(hue, 0.92, 0.0)
+  red = softened("#ff6188")
+  orange = softened("#fc9867")
+  yellow = softened("#ffd866")
+  green = "#7dd3a7"
+  cyan = softened("#78dce8")
+  purple = softened("#ab9df2")
+
+  black = selected
+  white = code
+  brightWhite = strong
+  brighter = 0.05
+}
+
+light: Palette = new {
+  appearance = "light"
+
+  background = "#fafafa"
+  chrome = "#f2f2f2"
+  surface = "#ffffff"
+  border = "#dcdcdc"
+  hover = "#c4c4c4"
+  selected = "#d4d4d4"
+
+  text = "#333333"
+  code = "#2a2a2a"
+  strong = "#111111"
+  muted = "#666666"
+  faint = "#8a8a8a"
+
+  onAccent = "#ffffff"
+  overlay = "#000000"
+
+  // Monokai Pro Light's, as light as reads on the chrome.
+  local function darkened(hue) = colour.readable(hue, chrome)
+  red = darkened("#e14775")
+  orange = darkened("#e16032")
+  yellow = darkened("#cc7a0a")
+  green = "#1f7a50"
+  cyan = darkened("#1c8ca8")
+  purple = darkened("#7058be")
+
+  black = strong
+  white = muted
+  brightWhite = text
+  brighter = -0.08
+}

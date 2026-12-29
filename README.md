@@ -1,6 +1,6 @@
 # Monokoan
 
-A dark and a light theme for [Zed](https://zed.dev), [Ghostty](https://ghostty.org), Herdr and [Orca](https://orca.dev): the hues and arrangement of Monokai Pro, a little less saturated, on the plain greys of [kōan](https://koan.rocks), with kōan's mint for the green, the cursor and the accent.
+A dark and a light theme for [Zed](https://zed.dev), [Ghostty](https://ghostty.org), Herdr, [Orca](https://orca.dev) and the [terminal applications](#terminal-applications) below: the hues and arrangement of Monokai Pro, a little less saturated, on the plain greys of [kōan](https://koan.rocks), with kōan's mint for the green, the cursor and the accent.
 
 ![The same Rust file in the dark theme and in the light one](docs/monokoan.png)
 
@@ -48,6 +48,16 @@ orca plugin install radiosilence/monokoan-themes
 
 Choose **Monokoan** or **Monokoan Light** for the app in Settings → Appearance, and for the terminal in Settings → Terminal.
 
+## Terminal applications
+
+| Application | Copy           | To                                                                           | Then set                                                                 |
+| ----------- | -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Helix       | `helix/*.toml` | `~/.config/helix/themes`                                                     | `theme = "monokoan"` in `config.toml`                                    |
+| k9s         | `k9s/*.yaml`   | `~/.config/k9s/skins`, or `~/Library/Application Support/k9s/skins` on macOS | `skin: monokoan` under `k9s.ui` in `config.yaml`, or `K9S_SKIN=monokoan` |
+| btop        | `btop/*.theme` | `~/.config/btop/themes`                                                      | `color_theme = "monokoan"` in `btop.conf`                                |
+
+The light themes are called `monokoan-light`. Helix's needs `monokoan.toml` beside it.
+
 ## Colours
 
 | | Dark | Light | In code |
@@ -68,7 +78,16 @@ The terminals follow Monokai Pro in giving orange the place of blue.
 
 ## Changing them
 
-The theme files are generated. Edit the palettes in `build.py` and run `python3 build.py`, which needs nothing but Python and refuses text that is too faint.
+The theme files are generated from the [Pkl](https://pkl-lang.org) in `src`, and committed because the applications and the instructions above read them from here. `palette.pkl` names each colour by its role, and each module in `apps` renders one application's files.
+
+```sh
+mise install
+mise run generate
+```
+
+The hues are Monokai Pro's, adjusted in OKLab by `colour.pkl`: the dark ones have a little less colour, and the light ones are as light as is still readable. Generating fails if text has less than 4.5:1 on its ground.
+
+To add an application, add a module to `src/apps` that lists its files in `output.files`. `hk check --all`, which CI runs, fails when a generated file does not match `src`.
 
 ## Licence
 

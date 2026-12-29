@@ -1,0 +1,90 @@
+import "../palette.pkl"
+
+local hues = List("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
+
+local function terminal(p: palette.Palette): Dynamic = new {
+  schemaVersion = 1
+  mode = p.appearance
+  terminal {
+    foreground = p.code
+    background = p.background
+    cursor = p.accent
+    selectionBackground = p.selected
+    for (i, colour in p.terminal()) {
+      [if (i < 8) hues[i] else "bright" + hues[i - 8].capitalize()] = colour
+    }
+  }
+}
+
+local function scopes(colour: String, names: List<String>): Dynamic = new {
+  scope = names
+  settings {
+    foreground = colour
+  }
+}
+
+local function italic(colour: String, names: List<String>): Dynamic = (scopes(colour, names)) {
+  settings {
+    fontStyle = "italic"
+  }
+}
+
+local function app(p: palette.Palette): Dynamic = new {
+  schemaVersion = 1
+  base = p.appearance
+  tokens {
+    ["--background"] = p.background
+    ["--foreground"] = p.text
+    ["--editor-surface"] = p.background
+    ["--card"] = p.chrome
+    ["--popover"] = p.surface
+    ["--popover-foreground"] = p.text
+    ["--primary"] = p.accent
+    ["--primary-foreground"] = p.onAccent
+    ["--secondary"] = p.surface
+    ["--secondary-foreground"] = p.text
+    ["--muted"] = p.chrome
+    ["--muted-foreground"] = p.muted
+    ["--accent"] = p.border
+    ["--accent-foreground"] = p.strong
+    ["--border"] = p.border
+    ["--input"] = p.hover
+    ["--ring"] = p.accent
+    ["--sidebar"] = p.chrome
+    ["--sidebar-foreground"] = p.text
+    ["--sidebar-border"] = p.border
+  }
+  tokenColors =
+    List(
+      scopes(p.muted, List("punctuation")),
+      italic(p.muted, List("comment", "variable.language")),
+      scopes(p.red, List("keyword", "storage", "entity.name.tag")),
+      scopes(p.green, List("entity.name.function", "support.function", "markup.inserted")),
+      scopes(p.yellow, List("string", "markup.heading")),
+      scopes(p.purple, List("constant", "constant.character.escape")),
+      scopes(p.cyan, List("entity.name.type", "entity.name.class", "support.type", "support.class")),
+      italic(p.cyan, List("entity.other.attribute-name")),
+      scopes(p.orange, List("string.regexp")),
+      italic(p.orange, List("variable.parameter")),
+      scopes(
+        p.code,
+        List("variable", "variable.other", "support.type.property-name", "meta.object-literal.key"),
+      ),
+      scopes(p.danger, List("invalid", "markup.deleted")),
+    )
+}
+
+output {
+  files {
+    for (name, p in Map("monokoan", palette.dark, "monokoan-light", palette.light)) {
+      ["orca/themes/\(name).json"] {
+        value = app(p)
+        renderer = new JsonRenderer {}
+      }
+      ["orca/terminal/\(name).json"] {
+        value = terminal(p)
+        renderer = new JsonRenderer {}
+      }
+    }
+  }
+}
