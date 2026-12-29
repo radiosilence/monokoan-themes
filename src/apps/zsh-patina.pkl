@@ -1,0 +1,36 @@
+import "../palette.pkl"
+
+/// Keywords are purple, because a red word is a command that does not exist.
+local function theme(p: palette.Palette): String =
+  """
+  "comment" = "\(p.muted)"
+  "string" = "\(p.yellow)"
+  "string.unquoted" = {}
+  "constant" = "\(p.purple)"
+  "keyword" = "\(p.purple)"
+  "keyword.operator" = "\(p.muted)"
+  "keyword.operator.regexp" = "\(p.yellow)"
+  "storage" = "\(p.purple)"
+  "support" = "\(p.cyan)"
+  "entity.name.function" = "\(p.green)"
+  "variable.function" = "\(p.green)"
+  "variable.other" = "\(p.cyan)"
+  "variable.language" = "\(p.cyan)"
+  "variable.parameter" = "\(p.orange)"
+  "punctuation.definition.variable" = "\(p.cyan)"
+  "punctuation.section" = "\(p.muted)"
+  "meta.group.expansion.history" = "\(p.cyan)"
+  "meta.group.expansion.command.parens" = {}
+  "invalid" = "\(p.danger)"
+  "dynamic.callable" = "\(p.green)"
+  "dynamic.callable.missing" = "\(p.danger)"
+  "dynamic.path" = { underline = true }
+
+  """
+
+output {
+  files {
+    ["zsh-patina/monokoan.toml"] { text = theme(palette.dark) }
+    ["zsh-patina/monokoan-light.toml"] { text = theme(palette.light) }
+  }
+}

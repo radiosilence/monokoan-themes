@@ -1,0 +1,26 @@
+import "../palette.pkl"
+
+local function theme(p: palette.Palette): String =
+  """
+  [colors]
+  bg = "\(p.surface)"
+  fg = "\(p.text)"
+  selected_bg = "\(p.selected)"
+  selected_fg = "\(p.strong)"
+  description_fg = "\(p.muted)"
+  selected_description_fg = "\(p.text)"
+  match_fg = "\(p.accent)"
+  border_fg = "\(p.hover)"
+  border_bg = "default"
+  scrollbar_fg = "\(p.border)"
+  scrollbar_thumb = "\(p.muted)"
+  info_fg = "\(p.muted)"
+
+  """
+
+output {
+  files {
+    ["lig/monokoan.toml"] { text = theme(palette.dark) }
+    ["lig/monokoan-light.toml"] { text = theme(palette.light) }
+  }
+}

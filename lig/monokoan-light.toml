@@ -1,0 +1,13 @@
+[colors]
+bg = "#ffffff"
+fg = "#333333"
+selected_bg = "#d4d4d4"
+selected_fg = "#111111"
+description_fg = "#666666"
+selected_description_fg = "#333333"
+match_fg = "#1f7a50"
+border_fg = "#c4c4c4"
+border_bg = "default"
+scrollbar_fg = "#dcdcdc"
+scrollbar_thumb = "#666666"
+info_fg = "#666666"

@@ -1,0 +1,68 @@
+import "../colour.pkl"
+import "../palette.pkl"
+
+/// The columns of `lsd -l`. Names take their colours from LS_COLORS.
+local function theme(p: palette.Palette): FileOutput = new {
+  value = new Dynamic {
+    user = rgb(p.text)
+    group = rgb(p.muted)
+    permission {
+      `read` = rgb(p.yellow)
+      write = rgb(p.red)
+      exec = rgb(p.green)
+      `exec-sticky` = rgb(p.purple)
+      `no-access` = rgb(p.faint)
+      octal = rgb(p.cyan)
+      acl = rgb(p.cyan)
+      context = rgb(p.cyan)
+    }
+    attributes {
+      archive = rgb(p.green)
+      `read` = rgb(p.yellow)
+      `hidden` = rgb(p.muted)
+      system = rgb(p.purple)
+    }
+    date {
+      `hour-old` = rgb(p.green)
+      `day-old` = rgb(p.text)
+      older = rgb(p.muted)
+    }
+    size {
+      none = rgb(p.faint)
+      small = rgb(p.green)
+      medium = rgb(p.yellow)
+      large = rgb(p.orange)
+    }
+    inode {
+      valid = rgb(p.purple)
+      invalid = rgb(p.faint)
+    }
+    links {
+      valid = rgb(p.muted)
+      invalid = rgb(p.faint)
+    }
+    `tree-edge` = rgb(p.faint)
+    `git-status` = new Mapping {
+      ["default"] = rgb(p.faint)
+      ["unmodified"] = rgb(p.faint)
+      ["ignored"] = rgb(p.faint)
+      ["new-in-index"] = rgb(p.success)
+      ["new-in-workdir"] = rgb(p.success)
+      ["typechange"] = rgb(p.warning)
+      ["deleted"] = rgb(p.danger)
+      ["renamed"] = rgb(p.info)
+      ["modified"] = rgb(p.warning)
+      ["conflicted"] = rgb(p.danger)
+    }
+  }
+  renderer = new YamlRenderer {}
+}
+
+local function rgb(text: String): List<Int> = colour.rgb(text)
+
+output {
+  files {
+    ["lsd/monokoan.yaml"] = theme(palette.dark)
+    ["lsd/monokoan-light.yaml"] = theme(palette.light)
+  }
+}
