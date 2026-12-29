@@ -213,9 +213,15 @@ def orca_terminal(mode, p):
         **dict(zip(names, p["ansi"]))}}
 
 
+def ghostty(p):
+    return "".join(f"palette = {i}={c}\n" for i, c in enumerate(p["ansi"])) + (
+        f"background = {p['bg']}\nforeground = {p['code']}\ncursor-color = {p['accent']}\n"
+        f"selection-background = {p['selected']}\nselection-foreground = {p['code']}\n")
+
+
 def write(path, data):
     (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
-    (ROOT / path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    (ROOT / path).write_text(data if isinstance(data, str) else json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
 faint = []
@@ -235,3 +241,5 @@ write("herdr/monokoan-light.json", herdr(LIGHT))
 for name, mode, p in (("monokoan", "dark", DARK), ("monokoan-light", "light", LIGHT)):
     write(f"orca/themes/{name}.json", orca_app(mode, p))
     write(f"orca/terminal/{name}.json", orca_terminal(mode, p))
+write("ghostty/Monokoan", ghostty(DARK))
+write("ghostty/Monokoan Light", ghostty(LIGHT))

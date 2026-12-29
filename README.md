@@ -1,6 +1,6 @@
 # Monokoan
 
-A dark and a light theme for [Zed](https://zed.dev), Herdr and [Orca](https://orca.dev): the hues and arrangement of Monokai Pro, a little less saturated, on the plain greys of [kōan](https://koan.rocks), with kōan's mint for the green, the cursor and the accent.
+A dark and a light theme for [Zed](https://zed.dev), [Ghostty](https://ghostty.org), Herdr and [Orca](https://orca.dev): the hues and arrangement of Monokai Pro, a little less saturated, on the plain greys of [kōan](https://koan.rocks), with kōan's mint for the green, the cursor and the accent.
 
 ![The same Rust file in the dark theme and in the light one](docs/monokoan.png)
 
@@ -18,6 +18,17 @@ Restart Zed, open the theme selector (`cmd-k cmd-t`) and choose **monokoan dark*
 ```
 
 The repository is also a Zed extension. Clone it and pass its directory to `zed: install dev extension` in the command palette.
+
+## Ghostty
+
+```sh
+for t in Monokoan "Monokoan Light"; do
+  curl -fsSL --create-dirs -o ~/.config/ghostty/themes/"$t" \
+    "https://raw.githubusercontent.com/radiosilence/monokoan-themes/main/ghostty/${t/ /%20}"
+done
+```
+
+Then set `theme = Monokoan` in Ghostty's config, or `theme = light:Monokoan Light,dark:Monokoan` to follow the system, and reload it.
 
 ## Herdr
 
