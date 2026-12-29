@@ -25,6 +25,18 @@ open class Hues {
 local const function legible(text: colour.Colour, ground: colour.Colour): Boolean =
   colour.contrast(text, ground) >= 4.5
 
+class Tint {
+  line: Float
+  word: Float
+}
+
+class Diff {
+  added: colour.Colour
+  removed: colour.Colour
+  addedWord: colour.Colour
+  removedWord: colour.Colour
+}
+
 class Palette extends Hues {
   appearance: "dark" | "light"
 
@@ -57,6 +69,16 @@ class Palette extends Hues {
   warning: colour.Colour = orange
   danger: colour.Colour = red
   info: colour.Colour = cyan
+
+  /// How strongly a diff tints its lines, and the words changed in them.
+  tint: Tint
+  /// Behind lines that were added and removed, and the words changed in them.
+  diff: Diff = new {
+    added = colour.over(success, background, tint.line)
+    removed = colour.over(danger, background, tint.line)
+    addedWord = colour.over(success, background, tint.word)
+    removedWord = colour.over(danger, background, tint.word)
+  }
 
   /// The terminal's colours 0, 7, 8 and 15.
   black: colour.Colour
@@ -112,6 +134,8 @@ dark: Palette = new {
   cyan = softened("#78dce8")
   purple = softened("#ab9df2")
 
+  tint { line = 0.1; word = 0.25 }
+
   black = selected
   white = code
   brightWhite = strong
@@ -145,6 +169,8 @@ light: Palette = new {
   green = "#1f7a50"
   cyan = darkened("#1c8ca8")
   purple = darkened("#7058be")
+
+  tint { line = 0.08; word = 0.22 }
 
   black = strong
   white = muted

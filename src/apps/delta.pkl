@@ -1,0 +1,49 @@
+import "../palette.pkl"
+
+/// Quoted because `#` starts a comment in Git's configuration. The syntax
+/// theme is the one in `textmate`, by the name bat's cache has it under.
+local function feature(p: palette.Palette, name: String): String =
+  """
+  [delta "\(name)"]
+  	\(p.appearance) = true
+  	syntax-theme = \(name)
+  	minus-style = "syntax \(p.diff.removed)"
+  	minus-emph-style = "\(p.code) \(p.diff.removedWord)"
+  	minus-empty-line-marker-style = "normal \(p.diff.removed)"
+  	plus-style = "syntax \(p.diff.added)"
+  	plus-emph-style = "\(p.code) \(p.diff.addedWord)"
+  	plus-empty-line-marker-style = "normal \(p.diff.added)"
+  	whitespace-error-style = "\(p.onAccent) \(p.danger)"
+  	line-numbers-minus-style = "\(p.danger)"
+  	line-numbers-plus-style = "\(p.success)"
+  	line-numbers-zero-style = "\(p.faint)"
+  	line-numbers-left-style = "\(p.border)"
+  	line-numbers-right-style = "\(p.border)"
+  	commit-style = "\(p.yellow)"
+  	file-style = "\(p.yellow) bold"
+  	file-decoration-style = "\(p.hover) ul"
+  	hunk-header-style = "file line-number syntax"
+  	hunk-header-file-style = "\(p.muted)"
+  	hunk-header-line-number-style = "\(p.accent)"
+  	hunk-header-decoration-style = "\(p.hover) box"
+  	merge-conflict-ours-diff-header-style = "\(p.cyan) bold"
+  	merge-conflict-theirs-diff-header-style = "\(p.purple) bold"
+  	blame-palette = "\(p.background) \(p.chrome) \(p.surface) \(p.border)"
+  	grep-file-style = "\(p.cyan)"
+  	grep-line-number-style = "\(p.faint)"
+  	grep-match-word-style = "\(p.onAccent) \(p.yellow)"
+  """
+
+output {
+  files {
+    ["delta/monokoan.gitconfig"] {
+      text =
+        """
+        \(feature(palette.dark, "monokoan"))
+
+        \(feature(palette.light, "monokoan-light"))
+
+        """
+    }
+  }
+}

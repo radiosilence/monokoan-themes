@@ -52,6 +52,18 @@ local const function readableFrom(from: Oklab, ground: Colour): Colour =
   else
     readableFrom((from) { lightness = from.lightness - 0.005 }, ground)
 
+/// `colour` laid over `ground` with an opacity from 0 to 1.
+const function over(colour: Colour, ground: Colour, opacity: Float): Colour =
+  "#"
+    + rgb(colour)
+      .zip(rgb(ground))
+      .map((it) -> byte(it.first * opacity + it.second * (1 - opacity)))
+      .join("")
+
+/// Red, green and blue, from 0 to 255.
+const function rgb(colour: Colour): List<Int> =
+  List(1, 3, 5).map((i) -> digit(colour[i]) * 16 + digit(colour[i + 1]))
+
 /// WCAG's contrast ratio, from 1 to 21.
 const function contrast(one: Colour, other: Colour): Float =
   let (first = luminance(one))
@@ -64,15 +76,18 @@ local const function luminance(colour: Colour): Float =
 
 /// Red, green and blue, from 0 to 1, without sRGB's gamma.
 local const function linear(colour: Colour): List<Float> =
-  List(1, 3, 5)
-    .map((i) ->
-      let (value = (digit(colour[i]) * 16 + digit(colour[i + 1])) / 255)
+  rgb(colour)
+    .map((channel) ->
+      let (value = channel / 255)
         if (value <= 0.04045) value / 12.92 else ((value + 0.055) / 1.055) ** 2.4
     )
 
 local const function encoded(value: Float): String =
   let (gamma = if (value <= 0.0031308) 12.92 * value else 1.055 * value ** (1 / 2.4) - 0.055)
-    (math.min(1, math.max(0, gamma)) * 255).round().toInt().toRadixString(16).padStart(2, "0")
+    byte(math.min(1, math.max(0, gamma)) * 255)
+
+local const function byte(value: Number): String =
+  value.round().toInt().toRadixString(16).padStart(2, "0")
 
 local const function digit(char: String): Int = "0123456789abcdef".indexOf(char)
 
