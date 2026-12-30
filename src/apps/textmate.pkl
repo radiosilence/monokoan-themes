@@ -1,0 +1,87 @@
+import "../palette.pkl"
+
+/// The colour of each list of scopes, for the applications that read TextMate
+/// themes: bat, delta, broot and Codex. Codex takes the backgrounds of its diffs
+/// from `markup.inserted` and `markup.deleted`.
+local function scopes(p: palette.Palette): Mapping<String, Rule> = new {
+  ["comment, punctuation.definition.comment"] { foreground = p.muted; fontStyle = "italic" }
+  ["string, punctuation.definition.string"] { foreground = p.yellow }
+  ["constant, constant.character.escape"] { foreground = p.purple }
+  ["constant.other.symbol"] { foreground = p.orange }
+  ["keyword, storage, storage.type.function, storage.type.class, storage.type.struct, storage.type.enum, storage.type.trait, storage.type.impl, storage.type.module, storage.type.keyword, storage.type.js, storage.type.ts, storage.type.tsx"] {
+    foreground = p.red
+  }
+  ["keyword.other.unit"] { foreground = p.purple }
+  ["meta.preprocessor, keyword.control.import.include"] { foreground = p.purple }
+  ["punctuation.separator, punctuation.terminator, punctuation.section, punctuation.accessor"] {
+    foreground = p.muted
+  }
+  ["entity.name.function, support.function, support.macro, variable.function, entity.name.label"] {
+    foreground = p.green
+  }
+  ["entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.name.trait, entity.name.impl, entity.name.interface, entity.other.inherited-class, support.type, support.class, storage.type"] {
+    foreground = p.cyan
+  }
+  ["entity.name.namespace, entity.name.module"] { foreground = p.code }
+  ["variable, support.variable, meta.object-literal.key, support.type.property-name, meta.mapping.key string, meta.mapping.key punctuation.definition.string"] {
+    foreground = p.code
+  }
+  ["variable.parameter"] { foreground = p.orange; fontStyle = "italic" }
+  ["variable.language"] { foreground = p.muted; fontStyle = "italic" }
+  ["entity.name.tag"] { foreground = p.red }
+  ["entity.name.tag.yaml, entity.name.tag.toml"] { foreground = p.code }
+  ["entity.other.attribute-name, meta.annotation, variable.annotation"] {
+    foreground = p.cyan
+    fontStyle = "italic"
+  }
+  ["markup.heading, entity.name.section"] { foreground = p.yellow; fontStyle = "bold" }
+  ["markup.bold"] { foreground = p.strong; fontStyle = "bold" }
+  ["markup.italic"] { foreground = p.strong; fontStyle = "italic" }
+  ["markup.underline.link"] { foreground = p.accent; fontStyle = "underline" }
+  ["markup.list punctuation, punctuation.definition.list_item"] { foreground = p.red }
+  ["markup.quote"] { foreground = p.muted; fontStyle = "italic" }
+  ["markup.raw"] { foreground = p.yellow }
+  ["markup.inserted"] { foreground = p.success; background = p.diff.added }
+  ["markup.deleted"] { foreground = p.danger; background = p.diff.removed }
+  ["markup.changed"] { foreground = p.warning }
+  ["meta.diff.header, meta.diff.range"] { foreground = p.purple }
+  ["invalid"] { foreground = p.danger }
+}
+
+local class Rule {
+  foreground: String
+  background: String?
+  fontStyle: String?
+}
+
+local function theme(p: palette.Palette, title: String): FileOutput = new {
+  value = new Dynamic {
+    name = title
+    settings {
+      new {
+        settings {
+          background = p.background
+          foreground = p.code
+          caret = p.accent
+          selection = p.selected
+          lineHighlight = p.border
+          gutterForeground = p.faint
+        }
+      }
+      for (list, rule in scopes(p)) {
+        new {
+          scope = list
+          settings = rule
+        }
+      }
+    }
+  }
+  renderer = new PListRenderer {}
+}
+
+output {
+  files {
+    ["textmate/monokoan.tmTheme"] = theme(palette.dark, "Monokoan")
+    ["textmate/monokoan-light.tmTheme"] = theme(palette.light, "Monokoan Light")
+  }
+}

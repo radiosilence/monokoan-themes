@@ -1,0 +1,103 @@
+import "../palette.pkl"
+
+/// Each entry is a text colour, a background and attributes. The part after a
+/// slash is for a panel that does not have the focus.
+local function skin(p: palette.Palette): Mapping<String, String> = new {
+  ["default"] = "\(p.code) none / \(p.muted) none"
+  ["tree"] = "\(p.hover) none / \(p.border) none"
+  ["parent"] = "\(p.muted) none"
+  ["file"] = "\(p.code) none / \(p.muted) none"
+  ["directory"] = "\(p.cyan) none bold / \(p.cyan) none"
+  ["exe"] = "\(p.green) none"
+  ["link"] = "\(p.purple) none"
+  ["pruning"] = "\(p.faint) none italic"
+  ["perm__"] = "\(p.faint) none"
+  ["perm_r"] = "\(p.yellow) none"
+  ["perm_w"] = "\(p.red) none"
+  ["perm_x"] = "\(p.green) none"
+  ["owner"] = "\(p.text) none"
+  ["group"] = "\(p.muted) none"
+  ["count"] = "\(p.purple) none"
+  ["dates"] = "\(p.muted) none"
+  ["sparse"] = "\(p.orange) none"
+  ["content_extract"] = "\(p.yellow) none"
+  ["content_match"] = "\(p.accent) none bold"
+  ["device_id_major"] = "\(p.purple) none"
+  ["device_id_sep"] = "\(p.faint) none"
+  ["device_id_minor"] = "\(p.purple) none"
+  ["git_branch"] = "\(p.purple) none"
+  ["git_insertions"] = "\(p.success) none"
+  ["git_deletions"] = "\(p.danger) none"
+  ["git_status_current"] = "\(p.faint) none"
+  ["git_status_modified"] = "\(p.warning) none"
+  ["git_status_staged"] = "\(p.success) none"
+  ["git_status_new"] = "\(p.success) none bold"
+  ["git_status_ignored"] = "\(p.faint) none"
+  ["git_status_conflicted"] = "\(p.danger) none"
+  ["git_status_other"] = "\(p.danger) none"
+  ["selected_line"] = "none \(p.selected) / none \(p.surface)"
+  ["char_match"] = "\(p.accent) none bold"
+  ["file_error"] = "\(p.danger) none"
+  ["flag_label"] = "\(p.muted) none"
+  ["flag_value"] = "\(p.accent) none bold"
+  ["input"] = "\(p.strong) none / \(p.muted) none"
+  ["status_error"] = "\(p.danger) \(p.chrome)"
+  ["status_job"] = "\(p.yellow) \(p.chrome)"
+  ["status_normal"] = "\(p.text) \(p.chrome)"
+  ["status_italic"] = "\(p.accent) \(p.chrome)"
+  ["status_bold"] = "\(p.accent) \(p.chrome) bold"
+  ["status_code"] = "\(p.yellow) \(p.chrome)"
+  ["status_ellipsis"] = "\(p.muted) \(p.chrome)"
+  ["purpose_normal"] = "\(p.text) none"
+  ["purpose_italic"] = "\(p.accent) none"
+  ["purpose_bold"] = "\(p.accent) none bold"
+  ["purpose_ellipsis"] = "\(p.muted) none"
+  ["scrollbar_track"] = "\(p.border) none"
+  ["scrollbar_thumb"] = "\(p.muted) none"
+  ["help_paragraph"] = "\(p.text) none"
+  ["help_bold"] = "\(p.strong) none bold"
+  ["help_italic"] = "\(p.strong) none italic"
+  ["help_code"] = "\(p.yellow) \(p.surface)"
+  ["help_headers"] = "\(p.yellow) none bold"
+  ["help_table_border"] = "\(p.hover) none"
+  ["preview"] = "\(p.code) none"
+  ["preview_title"] = "\(p.strong) none / \(p.muted) none"
+  ["preview_line_number"] = "\(p.faint) none"
+  ["preview_separator"] = "\(p.border) none"
+  ["preview_match"] = "none \(p.selected)"
+  ["diff_line_number"] = "\(p.faint) none"
+  ["diff_added"] = "\(p.code) \(p.diff.added)"
+  ["diff_removed"] = "\(p.code) \(p.diff.removed)"
+  ["hex_null"] = "\(p.faint) none"
+  ["hex_ascii_graphic"] = "\(p.code) none"
+  ["hex_ascii_whitespace"] = "\(p.yellow) none"
+  ["hex_ascii_other"] = "\(p.orange) none"
+  ["hex_non_ascii"] = "\(p.red) none"
+  ["staging_area_title"] = "\(p.strong) none / \(p.muted) none"
+  ["mode_command_mark"] = "\(p.onAccent) \(p.accent) bold"
+  for (
+    level, hue in
+      List(p.green, p.green, p.green, p.cyan, p.cyan, p.yellow, p.yellow, p.orange, p.orange, p.red)
+  ) {
+    ["good_to_bad_\(level)"] = "\(hue) none"
+  }
+}
+
+/// The preview's syntax theme is read from beside the skin.
+local function theme(p: palette.Palette, name: String): String =
+  let (entries = skin(p).toMap().entries.map((it) -> "  \(it.key): \"\(it.value)\"").join("\n"))
+    """
+    syntax_theme: "\(name).tmTheme"
+
+    skin: {
+    \(entries)
+    }
+
+    """
+
+output {
+  files {
+    ["broot/monokoan.hjson"] { text = theme(palette.dark, "monokoan") }
+    ["broot/monokoan-light.hjson"] { text = theme(palette.light, "monokoan-light") }
+  }
+}

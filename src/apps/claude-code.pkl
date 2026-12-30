@@ -1,0 +1,102 @@
+import "../colour.pkl"
+import "../palette.pkl"
+
+/// Colours not set here come from the built-in theme of the same appearance.
+/// Orange stays the assistant's, so warnings are yellow.
+local function overrides(p: palette.Palette): Mapping<String, String> = new {
+  ["claude"] = p.orange
+  ["claudeShimmer"] = p.bright.orange
+  ["text"] = p.code
+  ["inverseText"] = p.onAccent
+  ["inactive"] = p.muted
+  ["inactiveShimmer"] = p.text
+  ["subtle"] = p.faint
+  ["suggestion"] = p.accent
+  ["permission"] = p.cyan
+  ["permissionShimmer"] = p.bright.cyan
+  ["remember"] = p.purple
+
+  ["success"] = p.success
+  ["error"] = p.danger
+  ["warning"] = p.yellow
+  ["warningShimmer"] = p.bright.yellow
+  ["merged"] = p.purple
+
+  ["promptBorder"] = p.faint
+  ["promptBorderShimmer"] = p.muted
+  ["planMode"] = p.cyan
+  ["autoAccept"] = p.purple
+  ["bashBorder"] = p.red
+  ["ide"] = p.cyan
+  ["fastMode"] = p.orange
+  ["fastModeShimmer"] = p.bright.orange
+  ["effortUltra"] = p.purple
+
+  ["diffAdded"] = p.diff.added
+  ["diffRemoved"] = p.diff.removed
+  ["diffAddedDimmed"] = p.surface
+  ["diffRemovedDimmed"] = p.surface
+  ["diffAddedWord"] = p.diff.addedWord
+  ["diffRemovedWord"] = p.diff.removedWord
+
+  ["userMessageBackground"] = p.surface
+  ["userMessageBackgroundHover"] = p.border
+  ["bashMessageBackgroundColor"] = p.surface
+  ["memoryBackgroundColor"] = p.surface
+  ["selectionBg"] = p.selected
+  ["composerSidebarBackground"] = p.chrome
+
+  ["rate_limit_fill"] = p.accent
+  ["rate_limit_empty"] = p.border
+  ["briefLabelYou"] = p.cyan
+  ["briefLabelClaude"] = p.orange
+
+  for (name, hue in agents(p)) {
+    ["\(name)_FOR_SUBAGENTS_ONLY"] = hue
+  }
+  for (name, hue in rainbow(p)) {
+    ["rainbow_\(name)"] = hue
+    ["rainbow_\(name)_shimmer"] = p.brightened(hue)
+  }
+}
+
+local function agents(p: palette.Palette): Map<String, String> =
+  Map(
+    "red", p.red,
+    "orange", p.orange,
+    "yellow", p.yellow,
+    "green", p.green,
+    "cyan", p.cyan,
+    "blue", between(p.cyan, p.purple),
+    "purple", p.purple,
+    "pink", between(p.red, p.purple),
+  )
+
+local function rainbow(p: palette.Palette): Map<String, String> =
+  Map(
+    "red", p.red,
+    "orange", p.orange,
+    "yellow", p.yellow,
+    "green", p.green,
+    "blue", p.cyan,
+    "indigo", between(p.cyan, p.purple),
+    "violet", p.purple,
+  )
+
+local function between(one: String, other: String): String = colour.over(one, other, 0.5)
+
+local function theme(p: palette.Palette, title: String): FileOutput = new {
+  value = new Dynamic {
+    name = title
+    base = p.appearance
+    overrides = overrides(p)
+  }
+  renderer = new JsonRenderer {}
+}
+
+output {
+  files {
+    ["claude-code/monokoan.json"] = theme(palette.dark, "Monokoan")
+    ["claude-code/monokoan-light.json"] = theme(palette.light, "Monokoan Light")
+  }
+}

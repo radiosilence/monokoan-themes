@@ -1,0 +1,124 @@
+import "../palette.pkl"
+
+/// Glamour renders the Markdown in glow and gh.
+local function theme(p: palette.Palette): FileOutput = new {
+  value = new Dynamic {
+    document {
+      block_prefix = "\n"
+      block_suffix = "\n"
+      color = p.code
+      margin = 2
+    }
+    block_quote {
+      color = p.muted
+      indent = 1
+      indent_token = "│ "
+    }
+    paragraph {}
+    list { level_indent = 2 }
+    heading {
+      block_suffix = "\n"
+      color = p.yellow
+      bold = true
+    }
+    h1 {
+      prefix = " "
+      suffix = " "
+      color = p.onAccent
+      background_color = p.accent
+      bold = true
+    }
+    for (level in IntSeq(2, 6)) {
+      ["h\(level)"] { prefix = "#".repeat(level) + " " }
+    }
+    text {}
+    strikethrough { crossed_out = true }
+    emph { italic = true }
+    strong {
+      color = p.strong
+      bold = true
+    }
+    hr {
+      color = p.hover
+      format = "\n--------\n"
+    }
+    item { block_prefix = "• " }
+    enumeration { block_prefix = ". " }
+    task {
+      ticked = "[✓] "
+      unticked = "[ ] "
+    }
+    link {
+      color = p.accent
+      underline = true
+    }
+    link_text {
+      color = p.cyan
+      bold = true
+    }
+    image {
+      color = p.accent
+      underline = true
+    }
+    image_text {
+      color = p.muted
+      format = "Image: {{.text}} →"
+    }
+    code {
+      prefix = " "
+      suffix = " "
+      color = p.yellow
+      background_color = p.surface
+    }
+    code_block {
+      color = p.code
+      margin = 2
+      chroma {
+        text { color = p.code }
+        error { color = p.danger }
+        comment { color = p.muted; italic = true }
+        comment_preproc { color = p.purple }
+        keyword { color = p.red }
+        keyword_reserved { color = p.red }
+        keyword_namespace { color = p.red }
+        keyword_type { color = p.cyan }
+        operator { color = p.red }
+        punctuation { color = p.muted }
+        name { color = p.code }
+        name_builtin { color = p.cyan }
+        name_tag { color = p.red }
+        name_attribute { color = p.cyan; italic = true }
+        name_class { color = p.cyan }
+        name_constant { color = p.purple }
+        name_decorator { color = p.cyan; italic = true }
+        name_exception { color = p.cyan }
+        name_function { color = p.green }
+        name_other { color = p.code }
+        literal { color = p.purple }
+        literal_number { color = p.purple }
+        literal_date { color = p.purple }
+        literal_string { color = p.yellow }
+        literal_string_escape { color = p.purple }
+        generic_deleted { color = p.danger }
+        generic_emph { italic = true }
+        generic_inserted { color = p.success }
+        generic_strong { bold = true }
+        generic_subheading { color = p.muted }
+      }
+    }
+    table {}
+    definition_list {}
+    definition_term {}
+    definition_description { block_prefix = "\n→ " }
+    html_block {}
+    html_span {}
+  }
+  renderer = new JsonRenderer {}
+}
+
+output {
+  files {
+    ["glamour/monokoan.json"] = theme(palette.dark)
+    ["glamour/monokoan-light.json"] = theme(palette.light)
+  }
+}
