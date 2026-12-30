@@ -1,0 +1,8 @@
+[tools]
+arbitre = "latest"
+hk = "latest"
+pkl = "latest"
+
+[tasks.generate]
+description = "Write the themes from src/palette.pkl"
+run = "pkl eval -m . src/themes.pkl"
