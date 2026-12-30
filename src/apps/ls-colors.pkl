@@ -1,0 +1,105 @@
+import "../colour.pkl"
+import "../palette.pkl"
+
+/// The colours of file types, by their codes in dircolors(5).
+local function types(p: palette.Palette): Mapping<String, String> = new {
+  ["di"] = style(p.cyan)
+  ["ln"] = style(p.purple)
+  ["ex"] = style(p.green)
+  ["or"] = style(p.danger)
+  ["mi"] = style(p.danger)
+  for (device in List("pi", "so", "bd", "cd")) {
+    [device] = style(p.orange)
+  }
+  for (privileged in List("su", "sg")) {
+    [privileged] = on(p.onAccent, p.orange)
+  }
+  for (shared in List("tw", "ow", "st")) {
+    [shared] = "\(style(p.cyan));4"
+  }
+}
+
+local function extensions(p: palette.Palette): Map<String, List<String>> =
+  Map(
+    p.yellow, documents,
+    p.orange, media,
+    p.red, archives,
+    p.muted, leftovers,
+  )
+
+local documents =
+  List("adoc", "csv", "doc", "docx", "epub", "md", "odt", "pdf", "rst", "rtf", "tex", "txt")
+
+local media =
+  List(
+    "aac",
+    "aiff",
+    "alac",
+    "avif",
+    "bmp",
+    "flac",
+    "gif",
+    "heic",
+    "ico",
+    "jpeg",
+    "jpg",
+    "jxl",
+    "m4a",
+    "mkv",
+    "mov",
+    "mp3",
+    "mp4",
+    "ogg",
+    "opus",
+    "png",
+    "raf",
+    "svg",
+    "tif",
+    "tiff",
+    "wav",
+    "webm",
+    "webp",
+  )
+
+local archives =
+  List(
+    "7z",
+    "apk",
+    "bz2",
+    "deb",
+    "dmg",
+    "gz",
+    "iso",
+    "jar",
+    "pkg",
+    "rar",
+    "rpm",
+    "tar",
+    "tgz",
+    "xz",
+    "zip",
+    "zst",
+  )
+
+local leftovers = List("bak", "lock", "log", "orig", "swp", "tmp")
+
+local function style(text: String): String = "38;2;\(colour.rgb(text).join(";"))"
+
+local function on(text: String, ground: String): String =
+  "\(style(text));48;2;\(colour.rgb(ground).join(";"))"
+
+/// LS_COLORS, which lsd, fd, dust, tree and zsh's completion colour names by.
+local function theme(p: palette.Palette): String =
+  let (names = types(p).toMap().entries.map((it) -> "\(it.key)=\(it.value)"))
+  let (
+    globs =
+      extensions(p).entries.flatMap((it) -> it.value.map((name) -> "*.\(name)=\(style(it.key))"))
+  )
+    "# shellcheck shell=sh\nexport LS_COLORS='\((names + globs).join(":"))'\n"
+
+output {
+  files {
+    ["ls-colors/monokoan.sh"] { text = theme(palette.dark) }
+    ["ls-colors/monokoan-light.sh"] { text = theme(palette.light) }
+  }
+}

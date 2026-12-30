@@ -1,0 +1,151 @@
+user:
+- 51
+- 51
+- 51
+group:
+- 102
+- 102
+- 102
+permission:
+  read:
+  - 166
+  - 87
+  - 0
+  write:
+  - 200
+  - 45
+  - 97
+  exec:
+  - 31
+  - 122
+  - 80
+  exec-sticky:
+  - 112
+  - 88
+  - 190
+  no-access:
+  - 138
+  - 138
+  - 138
+  octal:
+  - 0
+  - 119
+  - 146
+  acl:
+  - 0
+  - 119
+  - 146
+  context:
+  - 0
+  - 119
+  - 146
+attributes:
+  archive:
+  - 31
+  - 122
+  - 80
+  read:
+  - 166
+  - 87
+  - 0
+  hidden:
+  - 102
+  - 102
+  - 102
+  system:
+  - 112
+  - 88
+  - 190
+date:
+  hour-old:
+  - 31
+  - 122
+  - 80
+  day-old:
+  - 51
+  - 51
+  - 51
+  older:
+  - 102
+  - 102
+  - 102
+size:
+  none:
+  - 138
+  - 138
+  - 138
+  small:
+  - 31
+  - 122
+  - 80
+  medium:
+  - 166
+  - 87
+  - 0
+  large:
+  - 192
+  - 65
+  - 8
+inode:
+  valid:
+  - 112
+  - 88
+  - 190
+  invalid:
+  - 138
+  - 138
+  - 138
+links:
+  valid:
+  - 102
+  - 102
+  - 102
+  invalid:
+  - 138
+  - 138
+  - 138
+tree-edge:
+- 138
+- 138
+- 138
+git-status:
+  default:
+  - 138
+  - 138
+  - 138
+  unmodified:
+  - 138
+  - 138
+  - 138
+  ignored:
+  - 138
+  - 138
+  - 138
+  new-in-index:
+  - 31
+  - 122
+  - 80
+  new-in-workdir:
+  - 31
+  - 122
+  - 80
+  typechange:
+  - 192
+  - 65
+  - 8
+  deleted:
+  - 200
+  - 45
+  - 97
+  renamed:
+  - 0
+  - 119
+  - 146
+  modified:
+  - 192
+  - 65
+  - 8
+  conflicted:
+  - 200
+  - 45
+  - 97

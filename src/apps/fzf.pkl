@@ -1,0 +1,39 @@
+import "../palette.pkl"
+
+/// Text and ground stay the terminal's own.
+local function colours(p: palette.Palette): Mapping<String, String> = new {
+  ["fg"] = "-1"
+  ["bg"] = "-1"
+  ["gutter"] = p.border
+  ["hl"] = p.accent
+  ["fg+"] = "\(p.strong):regular"
+  ["bg+"] = p.selected
+  ["hl+"] = p.accent
+  ["selected-fg"] = p.strong
+  ["selected-bg"] = p.surface
+  ["query"] = "\(p.strong):regular"
+  ["disabled"] = p.faint
+  ["info"] = p.muted
+  ["border"] = p.hover
+  ["separator"] = p.border
+  ["scrollbar"] = p.muted
+  ["label"] = p.muted
+  ["prompt"] = p.accent
+  ["pointer"] = p.accent
+  ["marker"] = p.purple
+  ["spinner"] = p.purple
+  ["header"] = p.cyan
+  ["footer"] = p.muted
+}
+
+/// A file for FZF_DEFAULT_OPTS_FILE.
+local function theme(p: palette.Palette): String =
+  "--color=\(p.appearance)\n"
+    + colours(p).toMap().entries.map((it) -> "--color=\(it.key):\(it.value)\n").join("")
+
+output {
+  files {
+    ["fzf/monokoan.opts"] { text = theme(palette.dark) }
+    ["fzf/monokoan-light.opts"] { text = theme(palette.light) }
+  }
+}

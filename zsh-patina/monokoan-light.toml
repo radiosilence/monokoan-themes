@@ -1,0 +1,22 @@
+"comment" = "#666666"
+"string" = "#a65700"
+"string.unquoted" = {}
+"constant" = "#7058be"
+"keyword" = "#7058be"
+"keyword.operator" = "#666666"
+"keyword.operator.regexp" = "#a65700"
+"storage" = "#7058be"
+"support" = "#007792"
+"entity.name.function" = "#1f7a50"
+"variable.function" = "#1f7a50"
+"variable.other" = "#007792"
+"variable.language" = "#007792"
+"variable.parameter" = "#c04108"
+"punctuation.definition.variable" = "#007792"
+"punctuation.section" = "#666666"
+"meta.group.expansion.history" = "#007792"
+"meta.group.expansion.command.parens" = {}
+"invalid" = "#c82d61"
+"dynamic.callable" = "#1f7a50"
+"dynamic.callable.missing" = "#c82d61"
+"dynamic.path" = { underline = true }
