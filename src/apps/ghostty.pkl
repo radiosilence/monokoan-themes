@@ -13,7 +13,7 @@ local function theme(p: palette.Palette): String =
 
 output {
   files {
-    ["ghostty/Monokoan"] { text = theme(palette.dark) }
-    ["ghostty/Monokoan Light"] { text = theme(palette.light) }
+    ["ghostty/\(palette.dark.title)"] { text = theme(palette.dark) }
+    ["ghostty/\(palette.light.title)"] { text = theme(palette.light) }
   }
 }

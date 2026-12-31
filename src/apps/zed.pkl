@@ -194,7 +194,7 @@ local function style(p: palette.Palette): Mapping<String, Any> = new {
 }
 
 local function theme(p: palette.Palette): Dynamic = new {
-  name = "monokoan \(p.appearance)"
+  name = "\(palette.name) \(p.appearance)"
   appearance = p.appearance
   style = style(p)
 }
@@ -204,7 +204,7 @@ output {
     ["themes/monokoan.json"] {
       value = new Dynamic {
         `$schema` = "https://zed.dev/schema/themes/v0.2.0.json"
-        name = "monokoan"
+        name = palette.name
         author = "radiosilence heavy industries ltd"
         themes = List(theme(palette.dark), theme(palette.light))
       }

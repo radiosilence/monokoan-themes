@@ -1,5 +1,5 @@
 {
-  "name": "Monokoan Light",
+  "name": "monokōan light",
   "base": "light",
   "overrides": {
     "claude": "#c04108",

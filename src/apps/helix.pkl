@@ -98,7 +98,7 @@ local function roles(p: palette.Palette): String =
 
 output {
   files {
-    ["helix/monokoan.toml"] {
+    ["helix/\(palette.dark.title).toml"] {
       text =
         """
         \(styles)
@@ -108,10 +108,10 @@ output {
 
         """
     }
-    ["helix/monokoan-light.toml"] {
+    ["helix/\(palette.light.title).toml"] {
       text =
         """
-        inherits = "monokoan"
+        inherits = "\(palette.dark.title)"
 
         [palette]
         \(roles(palette.light))
