@@ -32,11 +32,11 @@ local function theme(p: palette.Palette): Dynamic = new {
 
 output {
   files {
-    ["herdr/monokoan.json"] {
+    ["herdr/\(palette.dark.title).json"] {
       value = theme(palette.dark)
       renderer = new JsonRenderer {}
     }
-    ["herdr/monokoan-light.json"] {
+    ["herdr/\(palette.light.title).json"] {
       value = theme(palette.light)
       renderer = new JsonRenderer {}
     }

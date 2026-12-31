@@ -1,10 +1,82 @@
-/// Fails for each committed theme that differs from what the palette generates.
+/// Fails for each committed theme that differs from what the palette generates,
+/// and for each place where the theme's name is spelled another way.
 amends "pkl:test"
 
+import "palette.pkl"
 import "themes.pkl"
+
+/// Every theme in the repository.
+local themeFiles: Mapping = new {
+  ...read*(
+    "../{broot,btop,claude-code,delta,fzf,ghostty,glamour,helix,herdr,k9s,lig,ls-colors,lsd,textmate,themes,zsh-patina}/*"
+  )
+  ...read*("../orca/*/*")
+}
+
+local written: Mapping = new {
+  ...themeFiles
+  ...read*("../*.{md,toml,json,pkl}")
+  ...read*("../.github/workflows/*.yml")
+  ...read*("{palette,colour,themes}.pkl")
+  ...read*("apps/*.pkl")
+}
+
+local id = "monokoan"
+
+/// The name in any case, with a macron, without one, or with a combining one.
+local anySpelling = Regex(#"(?iu)monok(?:ō|o\u0304?)an"#)
+
+/// The identifier where the name belongs: before "light" or "dark", as the value
+/// of a name or a title, or as a word of a comment.
+local idAsName =
+  Regex(
+    #"\#(id) (?:light|dark)\b|\b(?:name|title)"? ?[:=] ?"\#(id)\b|<string>\#(id)\b|(?m:^\s*(?://+|#) .*(?<![\w`/."-])\#(id)(?![\w`/-]|\.\w))"#,
+  )
+
+/// The identifier as a word of Markdown, outside code, links and other names.
+local idAsWord = Regex(#"(?<![\w/.-])\#(id)(?![\w/-]|\.\w)"#)
+local markdownCode = Regex(#"(?s)```.*?```|`[^`\n]*`|\]\([^)]*\)"#)
+
+/// The one place that has to name the former spellings.
+local formerNames = Regex(#"(?s)\n### Former names\n.*?(?=\n## )"#)
+
+local function misspelled(text: String): List<String> =
+  anySpelling
+    .findMatchesIn(text)
+    .map((match) -> match.value)
+    .filter((it) -> it != palette.name && it != id)
+    + idAsName.findMatchesIn(text).map((match) -> match.value)
 
 facts {
   for (path, file in themes.output.files!!) {
     [path] { read("../\(path)").text == file.text }
+  }
+  for (path, file in written) {
+    ["\(path) spells the name \(palette.name)"] {
+      misspelled(path + "\n" + file.text.replaceFirst(formerNames, "")).isEmpty
+      !path.endsWith(".md")
+        || idAsWord.findMatchesIn(file.text.replaceAll(markdownCode, "")).isEmpty
+    }
+  }
+  ["The check knows the wrong spellings"] {
+    for (
+      wrong in
+        List(
+          "Monokoan",
+          "Monok\u{14d}an",
+          "monoko\u{304}an",
+          "MONOKOAN",
+          "monokoan light",
+          "name = \"monokoan\"",
+          "// The monokoan theme",
+        )
+    ) {
+      !misspelled(wrong).isEmpty
+    }
+    misspelled("monokōan light, monokoan-light, [monokoan-themes](x)").isEmpty
+  }
+  // One left under a former name would still be installed by the instructions.
+  ["Every theme is generated"] {
+    themeFiles.toMap().keys.map((path) -> path.drop(3)) == themes.output.files!!.toMap().keys
   }
 }

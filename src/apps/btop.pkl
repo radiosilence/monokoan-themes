@@ -48,7 +48,7 @@ local function theme(p: palette.Palette): String =
 
 output {
   files {
-    ["btop/monokoan.theme"] { text = theme(palette.dark) }
-    ["btop/monokoan-light.theme"] { text = theme(palette.light) }
+    ["btop/\(palette.dark.title).theme"] { text = theme(palette.dark) }
+    ["btop/\(palette.light.title).theme"] { text = theme(palette.light) }
   }
 }

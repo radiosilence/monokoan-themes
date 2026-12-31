@@ -54,9 +54,9 @@ local class Rule {
   fontStyle: String?
 }
 
-local function theme(p: palette.Palette, title: String): FileOutput = new {
+local function theme(p: palette.Palette): FileOutput = new {
   value = new Dynamic {
-    name = title
+    name = p.title
     settings {
       new {
         settings {
@@ -81,7 +81,7 @@ local function theme(p: palette.Palette, title: String): FileOutput = new {
 
 output {
   files {
-    ["textmate/monokoan.tmTheme"] = theme(palette.dark, "Monokoan")
-    ["textmate/monokoan-light.tmTheme"] = theme(palette.light, "Monokoan Light")
+    ["textmate/\(palette.dark.title).tmTheme"] = theme(palette.dark)
+    ["textmate/\(palette.light.title).tmTheme"] = theme(palette.light)
   }
 }

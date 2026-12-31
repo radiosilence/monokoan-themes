@@ -6,7 +6,7 @@ local function feature(p: palette.Palette, name: String): String =
   """
   [delta "\(name)"]
   	\(p.appearance) = true
-  	syntax-theme = \(name)
+  	syntax-theme = \(p.title)
   	minus-style = "syntax \(p.diff.removed)"
   	minus-emph-style = "\(p.code) \(p.diff.removedWord)"
   	minus-empty-line-marker-style = "normal \(p.diff.removed)"

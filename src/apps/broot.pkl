@@ -84,10 +84,10 @@ local function skin(p: palette.Palette): Mapping<String, String> = new {
 }
 
 /// The preview's syntax theme is read from beside the skin.
-local function theme(p: palette.Palette, name: String): String =
+local function theme(p: palette.Palette): String =
   let (entries = skin(p).toMap().entries.map((it) -> "  \(it.key): \"\(it.value)\"").join("\n"))
     """
-    syntax_theme: "\(name).tmTheme"
+    syntax_theme: "\(p.title).tmTheme"
 
     skin: {
     \(entries)
@@ -97,7 +97,7 @@ local function theme(p: palette.Palette, name: String): String =
 
 output {
   files {
-    ["broot/monokoan.hjson"] { text = theme(palette.dark, "monokoan") }
-    ["broot/monokoan-light.hjson"] { text = theme(palette.light, "monokoan-light") }
+    ["broot/monokoan.hjson"] { text = theme(palette.dark) }
+    ["broot/monokoan-light.hjson"] { text = theme(palette.light) }
   }
 }

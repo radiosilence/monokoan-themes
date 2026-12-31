@@ -17,6 +17,6 @@ steps {
   ["themes"] {
     glob = "**/*"
     check =
-      "pkl test src/test.pkl || { echo 'Change the colours in src/, then run: mise run generate'; exit 1; }"
+      "pkl test src/test.pkl || { echo 'Change the theme in src/, then run: mise run generate. Its name is spelled as in src/palette.pkl.'; exit 1; }"
   }
 }

@@ -1,9 +1,13 @@
-/// Monokoan's colours, named by role: the hues of Monokai Pro on kōan's greys,
+/// monokōan's colours, named by role: the hues of Monokai Pro on kōan's greys,
 /// with kōan's mint for the green. The modules in `apps` render each
 /// application's theme from them.
 module monokoan.palette
 
 import "colour.pkl"
+
+/// The name as people read it, which is always in lower case. `ō` is U+014D.
+/// Identifiers, such as most file names, are `monokoan` and `monokoan-light`.
+name: String = "monokōan"
 
 /// Hues, and the ground they are read on. Text with less than 4.5:1 on its
 /// ground is refused.
@@ -39,6 +43,10 @@ class Diff {
 
 class Palette extends Hues {
   appearance: "dark" | "light"
+
+  /// The theme's name in full, and the name of its file for the applications that
+  /// show that.
+  title: String
 
   /// Behind text being edited, and the terminal.
   background: colour.Colour
@@ -108,6 +116,7 @@ class Palette extends Hues {
 
 dark: Palette = new {
   appearance = "dark"
+  title = name
 
   background = "#2a2a2a"
   chrome = "#242424"
@@ -144,6 +153,7 @@ dark: Palette = new {
 
 light: Palette = new {
   appearance = "light"
+  title = "\(name) light"
 
   background = "#fafafa"
   chrome = "#f2f2f2"

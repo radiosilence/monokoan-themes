@@ -85,9 +85,9 @@ local function rainbow(p: palette.Palette): Map<String, String> =
 
 local function between(one: String, other: String): String = colour.over(one, other, 0.5)
 
-local function theme(p: palette.Palette, title: String): FileOutput = new {
+local function theme(p: palette.Palette): FileOutput = new {
   value = new Dynamic {
-    name = title
+    name = p.title
     base = p.appearance
     overrides = overrides(p)
   }
@@ -96,7 +96,7 @@ local function theme(p: palette.Palette, title: String): FileOutput = new {
 
 output {
   files {
-    ["claude-code/monokoan.json"] = theme(palette.dark, "Monokoan")
-    ["claude-code/monokoan-light.json"] = theme(palette.light, "Monokoan Light")
+    ["claude-code/monokoan.json"] = theme(palette.dark)
+    ["claude-code/monokoan-light.json"] = theme(palette.light)
   }
 }
